@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#667eea" />
+  <meta name="description" content="InfoSphere - Real-time Weather & Smart News Companion" />
+  <title>InfoSphere — Weather & News Companion</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="left">
+        <h1>🌍 InfoSphere</h1>
+        <p class="subtitle">Real-time Weather &  News Companion</p>
+      </div>
+
+      <div class="right">
+        <select id="voiceLanguage" title="Select voice assistant language">
+          <option value="en-US">🇺🇸 English</option>
+          <option value="en-GB">🇬🇧 English (UK)</option>
+          <option value="hi-IN">🇮🇳 हिंदी</option>
+        </select>
+        <button id="voiceAssistant" title="Voice Assistant - Click to speak">🎤 Voice Assistant</button>
+        <button id="themeToggle" title="Toggle dark/light mode">🌙 Dark Mode</button>
+        <select id="countrySelect" title="Select country for news">
+            <option value="us" selected>🇺🇸 US</option>
+            <option value="in">🇮🇳 India</option>
+          <option value="gb">🇬🇧 UK</option>
+          <option value="au">🇦🇺 Australia</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- BREAKING NEWS TICKER -->
+    <div id="breaking" class="breaking" aria-live="polite" aria-atomic="true">
+      <div id="breakingInner" class="breaking-inner" role="marquee">
+        <div class="marq-wrap" id="marqWrap">
+          <span class="marq-item">Loading breaking news...</span>
+          <span class="marq-item">Loading breaking news...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOICE ASSISTANT STATUS -->
+    <div id="voiceStatus" class="voice-status" style="display: none;">
+      <div class="voice-indicator">
+        <div class="voice-icon">🎤</div>
+        <div class="voice-text">Listening...</div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+      <!-- WEATHER SECTION -->
+      <section class="panel weather-panel">
+        <div class="controls">
+          <input id="cityInput" placeholder="Enter city (e.g., Mumbai)" />
+          <button id="cityBtn">🔍 Get Weather</button>
+          <button id="locBtn" title="Use my location">📍</button>
+        </div>
+
+        <div class="weather-card" id="weatherCard">
+          <div class="weather-main">
+            <img id="weatherIcon" src="" alt="weather icon" />
+            <div>
+              <h2 id="cityName">—</h2>
+              <p id="desc">—</p>
+            </div>
+            <div class="temp">
+              <span id="temp">--°C</span>
+            </div>
+          </div>
+
+          <div class="weather-details">
+            <div class="weather-detail-box">
+              💧 Humidity<br><span id="humidity">--</span>%
+            </div>
+            <div class="weather-detail-box">
+              💨 Wind<br><span id="wind">--</span> m/s
+            </div>
+            <div class="weather-detail-box">
+              🔽 Pressure<br><span id="pressure">--</span> hPa
+            </div>
+          </div>
+
+<div class="forecast-toggle">
+  <label>📅 7-Day Weather Forecast</label>
+</div>
+
+          <canvas id="forecastChart" height="80"></canvas>
+          
+          <!-- 7-day forecast cards -->
+          <div class="forecast-cards" id="forecastCards" aria-label="7 day weather forecast">
+
+            <!-- cards injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- NEWS SECTION -->
+      <section class="panel news-panel">
+        <div class="news-controls">
+          <input id="newsSearch" placeholder="Search news keyword..." />
+          <button id="newsBtn">🔎 Search</button>
+          <select id="categorySelect">
+            <option value="">📰 Top News</option>
+            <option value="technology">💻 Technology</option>
+            <option value="business">💼 Business</option>
+            <option value="sports">⚽ Sports</option>
+            <option value="health">🏥 Health</option>
+            <option value="entertainment">🎬 Entertainment</option>
+          </select>
+          <button id="savePref">💾 Save Prefs</button>
+        </div>
+
+        <div id="newsList" class="news-list">Loading news...</div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <small>✨ Built with OpenWeatherMap & NewsAPI • Data cached locally</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
